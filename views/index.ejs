@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Playlist Matcher</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+
+  <header>
+    <h1>🎵 Mood Playlist Matcher</h1>
+    <p>Pick your mood and get the perfect playlist</p>
+  </header>
+
+  <main>
+
+    <!-- Mood picker cards -->
+    <section class="mood-grid">
+      <% Object.entries(moods).forEach(([key, mood]) => { %>
+        <form action="/playlist" method="POST">
+          <input type="hidden" name="mood" value="<%= key %>" />
+          <button type="submit" class="mood-card <%= key %>">
+            <span class="emoji"><%= mood.emoji %></span>
+            <span class="label"><%= mood.label %></span>
+          </button>
+        </form>
+      <% }) %>
+    </section>
+
+    <!-- Error message -->
+    <% if (error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+
+    <!-- Playlist results -->
+    <% if (playlists) { %>
+      <section class="results">
+        <h2><%= selectedMood.emoji %> <%= selectedMood.label %> Playlists</h2>
+        <div class="playlist-grid">
+          <% playlists.forEach((p) => { %>
+            <a href="<%= p.url %>" target="_blank" class="playlist-card">
+              <% if (p.image) { %>
+                <img src="<%= p.image %>" alt="<%= p.name %>" />
+              <% } %>
+              <div class="playlist-info">
+                <h3><%= p.name %></h3>
+                <p>By <%= p.owner %></p>
+                <p><%= p.tracks %> tracks</p>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+
+        <!-- Back button -->
+        <form action="/" method="GET">
+          <button class="back-btn">← Pick another mood</button>
+        </form>
+      </section>
+    <% } %>
+
+  </main>
+
+</body>
+</html>
